@@ -69,7 +69,7 @@
     // history stay consistent. Add more questions any time; the app grades whatever is listed.
     // Bump this whenever the training material or quiz changes, and add a matching
     // summary to CONTENT_SUMMARIES in the sheet's Apps Script (sheet-sync.gs).
-    const CONTENT_VERSION = '2026-10-01';
+    const CONTENT_VERSION = '2026-12-02';
 
     const MODULES = [
       {
@@ -87,6 +87,7 @@
             <li>Encrypt devices and report a lost or stolen device immediately. Use only approved secure channels for PHI, never a personal text or email app.</li>
             <li>Phishing is the most common way in. Do not click links or open attachments in unexpected emails or texts, and verify any request for patient data, passwords, or payments by calling a number you already know. Report anything suspicious.</li>
             <li>If you suspect a breach: gather the facts and tell the Privacy Officer, Ann Marie Arnold, right away. Ransomware on patient data is treated as a reportable breach. Colorado law requires affected patients to be notified within 30 days, so speed matters.</li>
+            <li>Never put client information into an AI tool (ChatGPT, AI note-takers) unless the Privacy Officer has approved it. Tell the Privacy Officer right away if it happens by accident.</li>
             <li>Policy violations can lead to discipline up to and including termination.</li>
           </ul>
         `,
@@ -120,6 +121,14 @@
             <li><strong>Malware</strong> protection: only install software the clinic has approved, never plug in a USB drive you do not recognize, and let computers install their security updates.</li>
             <li><strong>Suspicious log-ins</strong>: if you get a multi-factor (MFA) prompt you did not trigger, a "new sign-in" alert, or find your account locked or your password changed unexpectedly, do not approve it. Report it right away.</li>
             <li>Report anything suspicious to Ann Marie Arnold or your supervisor, even if you already clicked. Reporting fast limits the damage, and you will not be in trouble for reporting.</li>
+          </ul>
+          <h3>Using AI tools (ChatGPT, Claude, AI note-takers)</h3>
+          <ul>
+            <li>Never put client names, health details, schedules or screenshots of client records into an AI tool unless the Privacy Officer has approved that tool for client information.</li>
+            <li>General AI tools like ChatGPT are fine for work that has no client information in it, such as a generic exercise handout or a staff email.</li>
+            <li>AI meeting recorders and note-takers (Granola, Otter, Fathom and similar) may not be used during conversations with or about clients unless approved.</li>
+            <li>A screenshot counts: if client names or details are on the screen, do not paste it into an AI tool.</li>
+            <li>If you accidentally share client information with an AI tool, tell the Privacy Officer right away so we can respond. Reporting fast is what matters.</li>
           </ul>
           <h3>If something goes wrong</h3>
           <p>If you suspect a privacy violation or a breach, gather the facts and report it to the Privacy Officer (Ann Marie Arnold) or your supervisor. The clinic then handles the required notices: under Colorado law, affected patients must be notified within 30 days of determining a breach occurred (and the Colorado Attorney General within 30 days if 500 or more Colorado residents are affected). Federally, a breach affecting fewer than 500 people is also reported to HHS within 60 days of the end of the calendar year. That is why reporting to the Privacy Officer immediately matters. Violations can lead to discipline up to and including termination.</p>
@@ -157,7 +166,12 @@
           { q: "Patients can request their own PHI and the clinic must respond, generally within 30 days.", o: ["True", "False"], a: 0, t: 'Patient rights' },
           { q: "Texting or emailing PHI from a personal, unsecured app is fine if it is faster.", o: ["True", "False"], a: 1, t: 'Security in 2026' },
           { q: "A ransomware attack on patient data is presumed a reportable breach unless a risk assessment shows low probability of compromise.", o: ["True", "False"], a: 0, t: 'Security in 2026' },
-          { q: "Devices that store or open patient data should be encrypted and protected, and lost or stolen devices reported immediately.", o: ["True", "False"], a: 0, t: 'Security in 2026' }
+          { q: "Devices that store or open patient data should be encrypted and protected, and lost or stolen devices reported immediately.", o: ["True", "False"], a: 0, t: 'Security in 2026' },
+          { q: "Can you paste a client's name and diagnosis into ChatGPT to help write a note?", o: ["Yes, if you delete the chat afterward", "Yes, if it saves time", "No, only AI tools the Privacy Officer has approved for client information"], a: 2, t: 'Using AI tools' },
+          { q: "Which of these is OK to put into a general AI tool like ChatGPT?", o: ["A client's intake form", "A generic exercise handout with no client information", "Today's schedule with client names"], a: 1, t: 'Using AI tools' },
+          { q: "You may use an AI meeting recorder (such as Granola, Otter or Fathom) during a conversation with a client as long as the client does not object.", o: ["True", "False"], a: 1, t: 'Using AI tools' },
+          { q: "A screenshot of the Jane schedule is fine to paste into an AI tool to plan your day.", o: ["True", "False"], a: 1, t: 'Using AI tools' },
+          { q: "You accidentally pasted client information into an AI tool. What should you do?", o: ["Delete it and say nothing", "Tell the Privacy Officer right away", "Wait to see if anything happens"], a: 1, t: 'Using AI tools' },
         ]
       },
       {
